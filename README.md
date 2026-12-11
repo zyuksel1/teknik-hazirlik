@@ -13,3 +13,7 @@ Uygulamadaki teknik resimler başkalarının açık lisanslı çalışmalarıdı
 Sözleşme maddeleri, ilgili şirketlerin kamuya açık genel satın alma şartlarından eğitim amaçlı kısa alıntılardır; her alıntının altında kaynağı yazar. Sembol çizimleri standart sembollerin şematik gösterimidir.
 
 Bu içerik çalışma amaçlıdır; resmî standart ya da sözleşme metninin yerini tutmaz.
+
+## Çalışma çizimleri
+
+"Savunma tipi parça çizimleri" konusundaki altı çizim bu uygulama için hazırlanmış alıştırma çizimleridir; gerçek bir üretim resmi değildir ve hiçbir kuruma ait değildir. Notlarda geçen malzeme, kaplama ve muayene şartnamelerinin adları gerçektir.
