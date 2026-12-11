@@ -39,6 +39,11 @@ ul{padding-left:20px;margin:6px 0}
 label.chk{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
 input[type=search]{width:100%;font:inherit;padding:9px;border:1px solid var(--line);border-radius:8px}
 dt{font-weight:600;margin-top:10px}dd{margin:0 0 4px}
+.notes h2.nh{margin-top:26px;padding-top:10px;border-top:2px solid var(--acc);color:var(--acc)}
+.notes h3{margin-top:16px}
+.nq{margin:14px 0;padding-left:10px;border-left:3px solid var(--line)}
+.na{color:var(--ok);font-weight:600;margin:3px 0}
+@media print{header,button{display:none!important}body{background:#fff;font-size:11pt}main{max-width:none;padding:0}.nq{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -87,6 +92,7 @@ function home(){
   r2.appendChild(btn('Mülakat provası','p',function(){quiz(shuffle(B.q.filter(function(q){return q.tip==='acik'})),'Mülakat provası')}));
   r2.appendChild(btn('Sözlük','p',function(){go(glossary,'Sözlük')}));
   app.appendChild(r2);
+  app.appendChild(btn('Ders notu: bütün bilgiler tek sayfada','p',function(){go(notes,'Ders notu')}));
   app.appendChild(el('<h2>Konular</h2>'));
   B.topics.forEach(function(t){var qs=tq(t.id),o=qs.filter(done).length;
     app.appendChild(btn('<b>'+esc(t.ad)+'</b><div class="mut">'+(t.kart?t.kart.length:0)+' kart · '+qs.length+' soru · '+o+' doğru</div><div class="bar"><i style="width:'+(qs.length?100*o/qs.length:0)+'%"></i></div>','',function(){go(function(){topic(t)},t.ad)}))});
@@ -108,6 +114,28 @@ function glossary(){
   var box=document.createElement('dl');app.appendChild(box);
   function draw(){var f=inp.value.toLocaleLowerCase('tr');box.innerHTML=B.glossary.filter(function(g){return !f||(g[0]+' '+g[1]+' '+g[2]).toLocaleLowerCase('tr').indexOf(f)>=0}).map(function(g){return '<dt>'+esc(g[0])+(g[1]?' <span class="mut">· '+esc(g[1])+'</span>':'')+'</dt><dd>'+g[2]+'</dd>'}).join('')}
   inp.oninput=draw;draw();
+}
+function notes(){
+  var son=['kalite','satinalma','sozlesme'],ts=B.topics.filter(function(t){return son.indexOf(t.id)<0}).concat(son.map(function(id){return B.topics.filter(function(t){return t.id===id})[0]}).filter(Boolean));
+  var h='<p class="mut">Uygulamadaki bütün konu kartları, soruların doğru cevapları ve açıklamaları ile sözlük, baştan sona okunacak biçimde tek sayfada. Teknik konular önde, sözleşme en sonda.</p>',seen={};
+  ts.forEach(function(t){
+    h+='<h2 class="nh">'+esc(t.ad)+'</h2>';
+    (t.kart||[]).forEach(function(k){h+='<h3>'+k.b+'</h3>'+k.m});
+    tq(t.id).forEach(function(q){
+      var key=(q.ctx||'')+'|'+(q.sym||'');
+      if((q.ctx||q.sym)&&!seen[key]){seen[key]=1;h+=ctxHtml(q)}
+      h+='<div class="nq"><b>'+q.s+'</b>';
+      if(q.tip==='mc')h+='<div class="na">'+q.o[q.d]+'</div>';
+      else if(q.tip==='dy')h+='<div class="na">'+(q.d?'Doğru.':'Yanlış.')+'</div>';
+      else if(q.tip==='es')h+='<ul>'+q.c.map(function(c){return '<li>'+c[0]+' → <b>'+c[1]+'</b></li>'}).join('')+'</ul>';
+      else if(q.tip==='sira')h+='<ol>'+q.o.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol>';
+      else h+='<p>'+q.m+'</p>';
+      if(q.a)h+='<div>'+q.a+'</div>';
+      h+='</div>'});
+  });
+  h+='<h2 class="nh">Sözlük</h2><dl>'+B.glossary.map(function(g){return '<dt>'+esc(g[0])+(g[1]?' <span class="mut">· '+esc(g[1])+'</span>':'')+'</dt><dd>'+g[2]+'</dd>'}).join('')+'</dl>';
+  app.appendChild(btn('Yazdır ya da PDF olarak kaydet','',function(){window.print()}));
+  var d=el(h);d.className='notes';app.appendChild(d);
 }
 function ctxHtml(q){
   var h='';if(q.sym&&B.sym[q.sym])h+='<div class="ctx sym"><svg viewBox="0 0 64 64">'+B.sym[q.sym]+'</svg><div class="src" style="text-align:center">Standart sembolün şematik çizimi</div></div>';
