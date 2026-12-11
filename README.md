@@ -17,3 +17,8 @@ Bu içerik çalışma amaçlıdır; resmî standart ya da sözleşme metninin ye
 ## Çalışma çizimleri
 
 "Savunma tipi parça çizimleri" konusundaki altı çizim bu uygulama için hazırlanmış alıştırma çizimleridir; gerçek bir üretim resmi değildir ve hiçbir kuruma ait değildir. Notlarda geçen malzeme, kaplama ve muayene şartnamelerinin adları gerçektir.
+
+## Ek görseller
+
+- "Schneckengetriebe.png", Thorsten Hartmann, Wikimedia Commons, CC BY-SA 3.0. Değiştirilmeden, kaynak adresinden gösterilir.
+- "Geometric Tolerancing Example.PNG", Eggz^2, Wikimedia Commons, CC0. Değiştirilmeden, kaynak adresinden gösterilir.
