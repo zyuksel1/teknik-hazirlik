@@ -44,7 +44,9 @@ dt{font-weight:600;margin-top:10px}dd{margin:0 0 4px}
 .nq{margin:14px 0;padding-left:10px;border-left:3px solid var(--line)}
 .na{color:var(--ok);font-weight:600;margin:3px 0}
 .nsearch{position:sticky;top:52px;z-index:4;background:var(--bg,#fff);padding:8px 0}
-.nsearch input{width:100%;box-sizing:border-box;font-size:16px;padding:10px}
+.nrow{display:flex;gap:6px}.nsearch input{flex:1;min-width:0;width:auto;box-sizing:border-box;font-size:16px;padding:10px;margin:0}
+.nsearch .nnav{flex:none;width:46px;margin:0;padding:0;font-size:16px}
+mark.cur{background:#ff9d2e;outline:2px solid #c96a00}
 .notes.flt>*{display:none}.notes.flt>h2.nh,.notes.flt>.hit{display:block}.notes.flt>dl{display:block}.notes.flt>dl>.nb{display:none}.notes.flt>dl>.hit{display:block}
 mark{background:#ffe27a;color:inherit;padding:0 1px}
 @media print{header,button,.nsearch{display:none!important}body{background:#fff;font-size:11pt}main{max-width:none;padding:0}.nq{break-inside:avoid}}
@@ -145,7 +147,12 @@ function notes(){
   app.appendChild(btn('Yazdır ya da PDF olarak kaydet','',function(){window.print()}));
   var bar=document.createElement('div');bar.className='nsearch';
   var inp=document.createElement('input');inp.type='search';inp.placeholder='Notlarda ara: östenit, salgı, 7075...';
-  var cnt=document.createElement('div');cnt.className='mut';bar.appendChild(inp);bar.appendChild(cnt);app.appendChild(bar);
+  var cnt=document.createElement('div');cnt.className='mut';var row=document.createElement('div');row.className='nrow';
+  var mk=function(t,l,dir){var b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-label',l);b.className='nnav';b.style.display='none';b.onclick=function(){step(dir)};return b};
+  var up=mk('▲','Önceki',-1),dn=mk('▼','Sonraki',1),ms=[],ci=-1,kk=0;
+  function step(dir){if(!ms.length)return;if(ci>=0)ms[ci].classList.remove('cur');ci=(ci+dir+ms.length)%ms.length;ms[ci].classList.add('cur');ms[ci].scrollIntoView({block:'center'});cnt.textContent=(ci+1)+' / '+ms.length}
+  inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();clearTimeout(tm);if(!ms.length)draw();step(1);inp.blur()}};
+  row.appendChild(inp);row.appendChild(up);row.appendChild(dn);bar.appendChild(row);bar.appendChild(cnt);app.appendChild(bar);
   var d=el(h);d.className='notes';app.appendChild(d);
   var nrm=function(x){return x.toLocaleLowerCase('tr').replace(/[öüşçğıâî]/g,function(c){return {'ö':'o','ü':'u','ş':'s','ç':'c','ğ':'g','ı':'i','â':'a','î':'i'}[c]})};
   var nbs=[].slice.call(d.querySelectorAll('.nb')),txt=nbs.map(function(b){return nrm(b.textContent)}),tm;
@@ -154,12 +161,13 @@ function notes(){
     ns.forEach(function(n){var t=n.nodeValue,l=nrm(t),i=l.indexOf(f);if(i<0)return;var fr=document.createDocumentFragment(),p=0;
       while(i>=0){fr.appendChild(document.createTextNode(t.slice(p,i)));var m=document.createElement('mark');m.textContent=t.slice(i,i+f.length);fr.appendChild(m);p=i+f.length;i=l.indexOf(f,p)}
       fr.appendChild(document.createTextNode(t.slice(p)));n.parentNode.replaceChild(fr,n)})}
-  function draw(){var f=nrm(inp.value.trim());unmark();
+  function draw(){var f=nrm(inp.value.trim());unmark();ms=[];ci=-1;up.style.display=dn.style.display='none';
     if(f.length<2){d.classList.remove('flt');nbs.forEach(function(b){b.classList.remove('hit')});[].slice.call(d.querySelectorAll('h2.nh')).forEach(function(x){x.style.display=''});cnt.textContent='';return}
     var k=0;nbs.forEach(function(b,i){var ok=txt[i].indexOf(f)>=0;b.classList.toggle('hit',ok);if(ok){k++;if(k<=150)mark(b,f)}});
     d.classList.add('flt');
     [].slice.call(d.querySelectorAll('h2.nh')).forEach(function(x){var e=x.nextElementSibling,any=false;while(e&&!(e.tagName==='H2')){if(e.classList.contains('hit')||e.querySelector('.hit')){any=true;break}e=e.nextElementSibling}x.style.display=any?'':'none'});
-    cnt.textContent=k?k+' yerde bulundu':'Bulunamadı. Daha kısa bir sözcük dene.'}
+    ms=[].slice.call(d.querySelectorAll('mark'));if(ms.length)up.style.display=dn.style.display='';
+    cnt.textContent=k?k+' bölümde, '+ms.length+' kez geçiyor. Oklarla sırayla gez.':'Bulunamadı. Daha kısa bir sözcük dene.'}
   inp.oninput=function(){clearTimeout(tm);tm=setTimeout(draw,250)};
 }
 function ctxHtml(q){
