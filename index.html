@@ -80,7 +80,7 @@ function home(){
   var tot=B.q.length,ok=B.q.filter(done).length,wrong=B.q.filter(function(q){return st[q.id]&&!st[q.id].ok});
   app.appendChild(el('<div class="card"><h2>Genel durum</h2><div>'+ok+' / '+tot+' soru doğru</div><div class="bar"><i style="width:'+(tot?100*ok/tot:0)+'%"></i></div><p class="mut">Önce konunun kartlarını oku, sonra sorulara geç. Her cevaptan sonra açıklama ve kaynak gelir.</p></div>'));
   var r=document.createElement('div');r.className='row';
-  r.appendChild(btn('Karışık test (20)','p',function(){quiz(shuffle(B.q.filter(function(q){return q.tip!=='acik'})).slice(0,20),'Karışık test')}));
+  r.appendChild(btn('Karışık test (20)','p',function(){var al=shuffle(B.q.filter(function(q){return q.tip!=='acik'})),g=function(f,n){return al.filter(f).slice(0,n)};quiz(shuffle(g(function(q){return q.t==='sozlesme'},1).concat(g(function(q){return q.t==='kalite'||q.t==='satinalma'},3),g(function(q){return q.t!=='sozlesme'&&q.t!=='kalite'&&q.t!=='satinalma'},16))),'Karışık test')}));
   r.appendChild(btn('Yanlışlarım ('+wrong.length+')','p',function(){if(wrong.length)quiz(shuffle(wrong),'Yanlışlarım')}));
   app.appendChild(r);
   var r2=document.createElement('div');r2.className='row';
