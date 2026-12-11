@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Teknik Hazırlık</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1f2328;--mut:#5c6570;--line:#d9d6cd;--acc:#1f5fa8;--ok:#1a7f4b;--no:#b3261e;--okbg:#e6f4ec;--nobg:#fbeae8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;background:var(--acc);color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center;z-index:5}
+header b{flex:1;font-size:17px}
+header button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:8px;padding:7px 11px;font-size:15px}
+main{max-width:720px;margin:0 auto;padding:12px 12px 80px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+h2{font-size:19px;margin:6px 0 8px}h3{font-size:17px;margin:0 0 6px}
+.mut{color:var(--mut);font-size:14px}
+button.b{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;font:inherit;color:inherit}
+button.b:active{background:#eef3f9}
+button.p{background:var(--acc);color:#fff;border-color:var(--acc);text-align:center;font-weight:600}
+button.b.ok{background:var(--okbg);border-color:var(--ok)}button.b.no{background:var(--nobg);border-color:var(--no)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.bar{height:6px;background:#e4e1d8;border-radius:3px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--ok)}
+.fb{border-left:4px solid var(--acc);background:#eef3f9;padding:10px 12px;border-radius:6px;margin:10px 0}
+.fb.ok{border-color:var(--ok);background:var(--okbg)}.fb.no{border-color:var(--no);background:var(--nobg)}
+.src{font-size:13px;color:var(--mut);margin-top:8px;word-break:break-word}
+.ctx{background:#fbfaf6;border:1px dashed var(--line);border-radius:10px;padding:10px;margin-bottom:10px}
+.ctx img{max-width:100%;height:auto;display:block;margin:0 auto;background:#fff}
+.ctx blockquote{margin:6px 0;padding-left:10px;border-left:3px solid var(--line);font-family:Georgia,serif}
+.tag{display:inline-block;font-size:12px;background:#e9e6dc;border-radius:99px;padding:2px 9px;margin-right:6px;color:#444}
+select,textarea{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff}
+textarea{min-height:110px}
+.mrow{margin:8px 0}.mrow div{font-weight:600;margin-bottom:3px}
+.ord{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:8px;margin:6px 0;background:#fff}
+.ord span{flex:1}.ord button{border:1px solid var(--line);background:#f2f0ea;border-radius:6px;padding:4px 10px;font-size:16px}
+ul{padding-left:20px;margin:6px 0}
+.sym svg{width:64px;height:64px;display:block;margin:6px auto;stroke:#111;fill:none;stroke-width:3}
+label.chk{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
+input[type=search]{width:100%;font:inherit;padding:9px;border:1px solid var(--line);border-radius:8px}
+dt{font-weight:600;margin-top:10px}dd{margin:0 0 4px}
+</style>
+</head>
+<body>
+<header><button id="back" hidden>‹ Geri</button><b id="ttl">Teknik Hazırlık</b><button id="home">Ana sayfa</button></header>
+<main id="app"></main>
+<script>window.BANK={topics:[],q:[],ctx:{},sym:{},glossary:[]};</script>
+<script src="data/konular.js"></script>
+<script src="data/baglam.js"></script>
+<script src="data/s1-imalat.js"></script>
+<script src="data/s2-malzeme.js"></script>
+<script src="data/s3-resim.js"></script>
+<script src="data/s4-sozlesme.js"></script>
+<script src="data/s5-satinalma.js"></script>
+<script src="data/sozluk.js"></script>
+<script>
+(function(){
+var B=window.BANK,app=document.getElementById('app'),ttl=document.getElementById('ttl'),back=document.getElementById('back');
+var KEY='th-ilerleme-v1',st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function hash(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return 'q'+(h>>>0).toString(36)}
+B.q.forEach(function(q){q.id=hash(q.t+'|'+q.s+'|'+(q.ctx||'')+'|'+(q.sym||''))});
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function el(html){var d=document.createElement('div');d.innerHTML=html;return d}
+var TIP={mc:'Çoktan seçmeli',dy:'Doğru / Yanlış',es:'Eşleştirme',sira:'Sıralama',acik:'Yorum sorusu'};
+var stack=[];
+function go(fn,title){stack.push([fn,title]);render()}
+function render(){var top=stack[stack.length-1];app.innerHTML='';ttl.textContent=top[1]||'Teknik Hazırlık';back.hidden=stack.length<2;top[0]();window.scrollTo(0,0)}
+back.onclick=function(){stack.pop();render()};
+document.getElementById('home').onclick=function(){stack=[];go(home)};
+function tq(id){return B.q.filter(function(q){return q.t===id})}
+function done(q){return st[q.id]&&st[q.id].ok}
+function btn(label,cls,fn){var b=document.createElement('button');b.className='b '+(cls||'');b.innerHTML=label;b.onclick=fn;return b}
+
+function home(){
+  var tot=B.q.length,ok=B.q.filter(done).length,wrong=B.q.filter(function(q){return st[q.id]&&!st[q.id].ok});
+  app.appendChild(el('<div class="card"><h2>Genel durum</h2><div>'+ok+' / '+tot+' soru doğru</div><div class="bar"><i style="width:'+(tot?100*ok/tot:0)+'%"></i></div><p class="mut">Önce konunun kartlarını oku, sonra sorulara geç. Her cevaptan sonra açıklama ve kaynak gelir.</p></div>'));
+  var r=document.createElement('div');r.className='row';
+  r.appendChild(btn('Karışık test (20)','p',function(){quiz(shuffle(B.q.filter(function(q){return q.tip!=='acik'})).slice(0,20),'Karışık test')}));
+  r.appendChild(btn('Yanlışlarım ('+wrong.length+')','p',function(){if(wrong.length)quiz(shuffle(wrong),'Yanlışlarım')}));
+  app.appendChild(r);
+  var r2=document.createElement('div');r2.className='row';
+  r2.appendChild(btn('Mülakat provası','p',function(){quiz(shuffle(B.q.filter(function(q){return q.tip==='acik'})),'Mülakat provası')}));
+  r2.appendChild(btn('Sözlük','p',function(){go(glossary,'Sözlük')}));
+  app.appendChild(r2);
+  app.appendChild(el('<h2>Konular</h2>'));
+  B.topics.forEach(function(t){var qs=tq(t.id),o=qs.filter(done).length;
+    app.appendChild(btn('<b>'+esc(t.ad)+'</b><div class="mut">'+(t.kart?t.kart.length:0)+' kart · '+qs.length+' soru · '+o+' doğru</div><div class="bar"><i style="width:'+(qs.length?100*o/qs.length:0)+'%"></i></div>','',function(){go(function(){topic(t)},t.ad)}))});
+  app.appendChild(el('<p class="mut">İlerleme yalnız bu telefonda saklanır. Görsellerin kaynağı ve lisansı her görselin altında yazar.</p>'));
+  app.appendChild(btn('İlerlemeyi sıfırla','',function(){if(confirm('Tüm ilerleme silinsin mi?')){st={};save();render()}}));
+}
+function topic(t){
+  var qs=tq(t.id);
+  if(t.ozet)app.appendChild(el('<p class="mut">'+t.ozet+'</p>'));
+  var r=document.createElement('div');r.className='row';
+  r.appendChild(btn('Soruları çöz ('+qs.length+')','p',function(){quiz(qs,t.ad)}));
+  var rem=qs.filter(function(q){return !done(q)});
+  r.appendChild(btn('Kalanlar ('+rem.length+')','p',function(){if(rem.length)quiz(rem,t.ad)}));
+  app.appendChild(r);
+  (t.kart||[]).forEach(function(k){app.appendChild(el('<div class="card"><h3>'+k.b+'</h3>'+k.m+(k.k?'<div class="src">Kaynak: '+k.k+'</div>':'')+'</div>'))});
+}
+function glossary(){
+  var inp=document.createElement('input');inp.type='search';inp.placeholder='Terim ara (Türkçe veya İngilizce)';app.appendChild(inp);
+  var box=document.createElement('dl');app.appendChild(box);
+  function draw(){var f=inp.value.toLocaleLowerCase('tr');box.innerHTML=B.glossary.filter(function(g){return !f||(g[0]+' '+g[1]+' '+g[2]).toLocaleLowerCase('tr').indexOf(f)>=0}).map(function(g){return '<dt>'+esc(g[0])+(g[1]?' <span class="mut">· '+esc(g[1])+'</span>':'')+'</dt><dd>'+g[2]+'</dd>'}).join('')}
+  inp.oninput=draw;draw();
+}
+function ctxHtml(q){
+  var h='';if(q.sym&&B.sym[q.sym])h+='<div class="ctx sym"><svg viewBox="0 0 64 64">'+B.sym[q.sym]+'</svg><div class="src" style="text-align:center">Standart sembolün şematik çizimi</div></div>';
+  var c=q.ctx&&B.ctx[q.ctx];if(!c)return h;
+  h+='<div class="ctx">';if(c.b)h+='<b>'+c.b+'</b>';
+  if(c.img)h+='<a href="'+c.img+'" target="_blank" rel="noopener"><img src="'+c.img+'" alt="'+esc(c.alt||'')+'" loading="lazy"></a><div class="mut">Büyütmek için resme dokun.</div>';
+  if(c.text)h+=c.text;if(c.credit)h+='<div class="src">'+c.credit+'</div>';return h+'</div>';
+}
+function quiz(list,title){
+  var i=0,score=0;
+  go(function(){show()},title);
+  function mark(q,ok){var r=st[q.id]||{n:0};r.n++;r.ok=ok;st[q.id]=r;save();if(ok)score++}
+  function fb(q,ok,extra){
+    var cls=ok===null?'':(ok?'ok':'no'),head=ok===null?'Model cevap':(ok?'Doğru':'Yanlış');
+    var d=el('<div class="fb '+cls+'"><b>'+head+'</b>'+(extra||'')+'<div>'+q.a+'</div>'+(q.k?'<div class="src">Kaynak: '+q.k+'</div>':'')+'</div>');
+    app.appendChild(d);
+    app.appendChild(btn(i+1<list.length?'Sonraki soru':'Bitir','p',function(){i++;app.innerHTML='';show();window.scrollTo(0,0)}));
+    d.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  function show(){
+    if(i>=list.length){app.appendChild(el('<div class="card"><h2>Bitti</h2><p>'+score+' / '+list.length+' doğru (yorum soruları kendi işaretlemene göre).</p></div>'));app.appendChild(btn('Ana sayfa','p',function(){stack=[];go(home)}));return}
+    var q=list[i],T=B.topics.filter(function(t){return t.id===q.t})[0];
+    app.appendChild(el('<div class="mut">Soru '+(i+1)+' / '+list.length+'</div><div><span class="tag">'+esc(T?T.ad:q.t)+'</span><span class="tag">'+TIP[q.tip]+'</span></div>'+ctxHtml(q)+'<div class="card"><b>'+q.s+'</b></div>'));
+    var locked=false;
+    if(q.tip==='mc'||q.tip==='dy'){
+      var opts=q.tip==='dy'?[['Doğru',q.d===true],['Yanlış',q.d===false]]:shuffle(q.o.map(function(o,ix){return [o,ix===q.d]}));
+      var bs=opts.map(function(o){var b=btn(o[0],'',function(){if(locked)return;locked=true;bs.forEach(function(x,ix){if(opts[ix][1])x.classList.add('ok')});if(!o[1])b.classList.add('no');mark(q,o[1]);fb(q,o[1])});app.appendChild(b);return b});
+    }else if(q.tip==='es'){
+      var rights=shuffle(q.c.map(function(c){return c[1]})),sels=[];
+      shuffle(q.c).forEach(function(c){var w=el('<div class="mrow"><div>'+c[0]+'</div></div>').firstChild,s=document.createElement('select');
+        s.innerHTML='<option value="">Seç…</option>'+rights.map(function(r){return '<option>'+esc(r)+'</option>'}).join('');w.appendChild(s);app.appendChild(w);sels.push([s,c[1]])});
+      var cb=btn('Kontrol et','p',function(){if(locked)return;locked=true;cb.remove();var all=true,h='<ul>';sels.forEach(function(p){var ok=p[0].value===p[1];if(!ok)all=false;p[0].disabled=true;p[0].style.borderColor=ok?'var(--ok)':'var(--no)'});
+        q.c.forEach(function(c){h+='<li>'+c[0]+' → <b>'+esc(c[1])+'</b></li>'});mark(q,all);fb(q,all,h+'</ul>')});app.appendChild(cb);
+    }else if(q.tip==='sira'){
+      var cur=shuffle(q.o);if(cur.join()===q.o.join())cur.reverse();var box=document.createElement('div');app.appendChild(box);
+      function draw(){box.innerHTML='';cur.forEach(function(x,ix){var r=el('<div class="ord"><span>'+(ix+1)+'. '+x+'</span></div>').firstChild;
+        [['↑',-1],['↓',1]].forEach(function(m){var b=document.createElement('button');b.textContent=m[0];b.onclick=function(){if(locked)return;var j=ix+m[1];if(j<0||j>=cur.length)return;var t=cur[ix];cur[ix]=cur[j];cur[j]=t;draw()};r.appendChild(b)});box.appendChild(r)})}
+      draw();var sb=btn('Kontrol et','p',function(){if(locked)return;locked=true;sb.remove();var ok=cur.join('|')===q.o.join('|');mark(q,ok);fb(q,ok,'<ol>'+q.o.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol>')});app.appendChild(sb);
+    }else{
+      var ta=document.createElement('textarea');ta.placeholder='Cevabını buraya yaz ya da yüksek sesle söyle; sonra model cevabı aç.';app.appendChild(ta);
+      var ob=btn('Model cevabı göster','p',function(){ob.remove();var h='<p>'+q.m+'</p><b>Duyulmak istenen noktalar</b>'+q.n.map(function(n){return '<label class="chk"><input type="checkbox"> <span>'+n+'</span></label>'}).join('');
+        var a=q.a;q.a=h+(a?'<p class="mut">'+a+'</p>':'');fb(q,null);q.a=a;
+        var r=document.createElement('div');r.className='row';var nx=app.lastChild;
+        r.appendChild(btn('Çoğunu söyledim','',function(){mark(q,true);r.remove()}));r.appendChild(btn('Eksiğim var','',function(){mark(q,false);r.remove()}));app.insertBefore(r,nx)});app.appendChild(ob);
+    }
+  }
+}
+go(home);
+})();
+</script>
+</body>
+</html>
